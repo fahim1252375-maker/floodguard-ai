@@ -1,6 +1,6 @@
-# Devpost Submission Draft — FloodGuard AI
+# Published Project Reference — FloodGuard AI
 
-> Replace the demo URL, repository URL and team details with the final public links before submitting. Keep all prototype/data limitations visible.
+> This reference is aligned with the published Devpost project. Recheck hosted-demo availability before sharing it. The Render service is the full-stack deployment and has no persistent disk attached; the Netlify URL is a frontend-only static preview. Keep all prototype/data limitations visible.
 
 ## Project title
 
@@ -90,9 +90,13 @@ FloodGuard AI uses Google Gemini for selected natural-language chat and predicti
 
 This version is a research/demo prototype. Open-Meteo precipitation may be live when reachable; GloFAS values are grid-cell model estimates. The app has no live BWDB river-stage sensor adapter. Station levels, selected shelter inventory, route conditions, satellite content and evidence-ledger examples are simulated or reference data. The health indicators are hand-weighted and not clinically validated. Statistical trend output is not a calibrated hydrodynamic forecast. Community reports remain unverified until moderated. The SMS outbox does not send messages unless a compatible gateway adapter is configured. FloodGuard AI does not replace official FFWC/BWDB/DDM warnings, local emergency services or licensed medical advice.
 
-## Links to add before submission
+## Published project links
 
-- **Live demo:** [ADD VERIFIED DEPLOYMENT URL]
-- **Source code:** [ADD PUBLIC REPOSITORY URL]
-- **Demo video:** [ADD UNLISTED VIDEO URL]
-- **Team / contact:** [ADD DETAILS]
+- **Devpost project:** https://devpost.com/software/floodguard-ai-8ziem7 (published; entered in IceHacks)
+- **Full-stack demo (Render):** https://floodguard-ai-39jz.onrender.com — API-backed application; check availability before presenting. The current service has no persistent disk, so deployed records are ephemeral.
+- **Frontend-only preview (Netlify):** https://flourishing-torrone-237daf.netlify.app — static frontend preview; server-backed workflows should use the Render deployment.
+- **Source code:** https://github.com/fahim1252375-maker/floodguard-ai
+- **Demo video:** https://youtu.be/2H5wCMGLIq8
+- **Project author:** MD MINHAZUR RAHMAN FAHIM (contact through the Devpost profile).
+
+> Deployment URLs were recorded in the repository on 14 November 2026. Their current availability has not been independently rechecked in this update.
