@@ -42,6 +42,12 @@ The project is designed as a **decision-support and demonstration prototype**. I
 
 **Project principle:** distinguish operational API responses, derived model outputs, and simulated demonstration records so users can see what is measured, estimated, or illustrative.
 
+## Interface preview
+
+The repository includes a committed 1280px landing-screen capture:
+
+![FloodGuard AI landing interface](docs/screenshots/landing_1280.png)
+
 ## Problem Context
 
 Communities in north-eastern Bangladesh can face rapidly changing flood conditions, disrupted transport, contaminated water, and reduced access to health services. A useful preparedness interface needs to communicate uncertainty, practical preparation steps, and the provenance of the information it displays—not just show a risk score.
@@ -73,6 +79,22 @@ FloodGuard uses three distinct kinds of information:
 3. **Simulated or illustrative records** — seeded river history, shelter inventories, clinic-road status, and other demonstration values used to exercise the interface. They must never be presented as live observations.
 
 The Operations Center can seed example history for demonstration. Set `OPS_SEED_DEMO=false` in production and use a persistent data volume. The repository's documentation explains the relevant storage files and configuration.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Browser[React + Leaflet client] --> API[Node.js + Express API]
+  API --> Feeds[Configured weather and hydrology providers]
+  API --> Indicators[Derived indicators and trend logic]
+  API --> Demo[Simulated preparedness records]
+  API --> Store[(SQLite and documented JSON stores)]
+  API --> Gemini[Optional Gemini explanations]
+  API --> Outbox[SMS outbox]
+  Outbox --> Delivery[External adapter or manual responder]
+```
+
+Provider availability and message delivery depend on deployment configuration. Derived indicators and seeded demo records are not live gauge readings or official alerts.
 
 ## AI and Safety Boundaries
 
